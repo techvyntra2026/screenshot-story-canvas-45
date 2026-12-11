@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Checkout architecture
+- Public checkout uses loader-backed Query reads and integer minor-unit pricing; authoritative checkout validation remains server-side to prevent price tampering.
+- Administrative content lives under the authenticated layout and every administrative operation checks server-side roles; no client-side role assignment is allowed.
+- Gateway adapters must implement official tokenized checkout and authenticated webhooks before payments activate; never create fake payment approvals or card inputs.
+- Store banner object paths in private media storage and issue expiring signed display URLs; never persist an expiring URL as configuration.
+- Cart query parameters contain only product IDs and quantities; product prices come from the real catalog, and session storage preserves only an unfinished contact form.

@@ -1,0 +1,9 @@
+// Providers must implement official hosted/tokenized checkout and signed webhooks before activation.
+export interface PaymentProvider {
+  readonly id: string;
+  readonly currency: 'ARS';
+  createCheckout(input:{orderId:string;amountMinor:number;idempotencyKey:string;returnUrl:string}):Promise<{transactionId:string;checkoutUrl:string}>;
+  verifyWebhook(request:Request):Promise<{transactionId:string;status:'approved'|'rejected'|'pending'}>;
+}
+// Intentionally empty: no gateway has been selected or validated for the Argentina operation.
+export const paymentProviders: Readonly<Record<string,PaymentProvider>> = {};

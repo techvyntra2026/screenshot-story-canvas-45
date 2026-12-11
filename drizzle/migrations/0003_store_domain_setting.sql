@@ -1,0 +1,1 @@
+ALTER TABLE public.checkout_settings ADD COLUMN store_domain text NOT NULL DEFAULT '';

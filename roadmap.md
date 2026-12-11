@@ -1,0 +1,14 @@
+# Checkout e administração
+- [ ] Checkout público em três etapas, validações e cálculos em ARS.
+- [ ] Configurações e pedidos persistidos com autorização administrativa.
+- [ ] Área administrativa, fretes, banner, pedidos e integrações.
+- [ ] Verificar testes, permissões e experiência em celular/computador.
+- [ ] Marca e logo oficiais (aguarda usuário).
+- [ ] Primeiro administrador autorizado (aguarda e-mail do usuário).
+- [ ] Gateway e pagamentos reais (aguarda escolha, credenciais e compatibilidade ARS).
+- [ ] Produtos reais/carrinho (aguarda origem/catálogo do usuário).
+- [x] Autenticação sem perfis adicionais, conforme resposta do usuário.
+- [ ] Aplicar LOGOO.png (aguarda arquivo disponível).
+- [ ] Conectar o carrinho da loja existente (aguarda endereço e plataforma da loja).
+- [ ] Autorizar o e-mail informado somente após verificação da conta.
+- [ ] Campo administrável para salvar o domínio da loja existente.
