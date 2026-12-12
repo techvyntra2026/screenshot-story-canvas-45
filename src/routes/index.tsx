@@ -23,7 +23,7 @@ function Checkout() {
   const [contact, setContact] = useState<Contact>(emptyContact);
   const [errors, setErrors] = useState<Errors>({});
   const [shippingId, setShippingId] = useState('');
-  useEffect(() => { const saved = sessionStorage.getItem('checkout-contact'); if (saved) { const parsed = contactSchema.partial().safeParse(JSON.parse(saved)); if (parsed.success) setContact({ ...emptyContact, ...parsed.data }); } }, []);
+  useEffect(() => { const saved = sessionStorage.getItem('checkout-contact'); if (saved) { const parsed = contactSchema.partial().safeParse(JSON.parse(saved)); if (parsed.success) setContact(c => { const next = { ...c }; for (const [k, v] of Object.entries(parsed.data)) if (typeof v === 'string') (next as Record<string, string>)[k] = v; return next; }); } }, []);
   useEffect(() => { sessionStorage.setItem('checkout-contact', JSON.stringify(contact)); }, [contact]);
   const items = useMemo(() => parseCart(carrito).flatMap(i => { const product = data.products.find(p => p.id === i.id); return product ? [{ ...product, quantity: i.quantity }] : []; }), [carrito, data.products]);
   const shipping = data.shipping.find(s => s.id === shippingId);
