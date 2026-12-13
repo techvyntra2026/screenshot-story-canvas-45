@@ -32,6 +32,6 @@ use the editor.
 ## Checkout architecture
 - Public checkout uses loader-backed Query reads and integer minor-unit pricing; authoritative checkout validation remains server-side to prevent price tampering.
 - Administrative content lives under the authenticated layout and every administrative operation checks server-side roles; no client-side role assignment is allowed.
-- Gateway adapters must implement official tokenized checkout and authenticated webhooks before payments activate; never create fake payment approvals or card inputs.
+- Gateway adapters must implement official tokenized checkout and authenticated webhooks before payments activate; never create fake payment approvals or card inputs. Credentials are write-only in the admin UI and AES-256-GCM encrypted at rest; reads expose only configured field names.
 - Store banner object paths in private media storage and issue expiring signed display URLs; never persist an expiring URL as configuration.
-- Cart query parameters contain only product IDs and quantities; product prices come from the real catalog, and session storage preserves only an unfinished contact form.
+- Legacy cart query parameters contain only product IDs and quantities. External stores create HMAC-signed, expiring checkout sessions through their backend; browsers receive only an opaque session UUID, and authoritative prices remain server-side. Session storage preserves only an unfinished contact form.

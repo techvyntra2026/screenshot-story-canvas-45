@@ -1,18 +1,14 @@
 # Checkout e administração
-- [ ] Checkout público em três etapas, validações e cálculos em ARS.
-- [ ] Configurações e pedidos persistidos com autorização administrativa.
-- [ ] Área administrativa, fretes, banner, pedidos e integrações.
-- [ ] Verificar testes, permissões e experiência em celular/computador.
-- [ ] Marca e logo oficiais (aguarda usuário).
-- [ ] Primeiro administrador autorizado (aguarda e-mail do usuário).
-- [ ] Arquitetura modular de pagamentos: múltiplos gateways, credenciais criptografadas, gateway principal e adaptadores independentes.
-- [ ] Criação/consulta de pagamentos e webhooks autenticados por adaptador (aguarda primeiro gateway e documentação da API).
-- [ ] Área “Configurações de Pagamento” sem retornar segredos ao navegador e sem ativação antes da validação.
-- [ ] Integração direta com a loja própria: analisar fravgablacfriday-main.zip, localizar catálogo/botão Comprar e conectar a sessão segura.
-- [ ] Criar sessão segura de checkout com dados reais, sem confiar em preços enviados pelo navegador.
-- [ ] Testar o fluxo completo loja → checkout (aguarda acesso ao código ou API da loja).
-- [x] Autenticação sem perfis adicionais, conforme resposta do usuário.
-- [ ] Aplicar LOGOO.png (aguarda arquivo disponível).
-- [ ] Conectar o carrinho da loja existente (aguarda endereço e plataforma da loja).
-- [ ] Autorizar o e-mail informado somente após verificação da conta.
-- [ ] Campo administrável para salvar o domínio da loja existente.
+- [x] Checkout público em três etapas, validações e cálculos em ARS.
+- [x] Configurações e pedidos persistidos com autorização administrativa.
+- [ ] Área administrativa completa de pedidos (demais seções já disponíveis).
+- [ ] Verificar experiência completa em celular (desktop, testes e permissões verificados).
+- [x] Marca, logo e administrador autorizado verificados.
+- [x] Arquitetura modular de pagamentos: múltiplos gateways, credenciais criptografadas, gateway principal e adaptadores independentes.
+- [x] Área “Configurações de Pagamento” sem retornar segredos ao navegador e sem ativação antes da validação.
+- [ ] Criação/consulta de pagamentos reais por adaptador (aguarda provedor e documentação oficial escolhidos pelo usuário).
+- [x] Integração direta com a loja própria: catálogo, preços atuais, variações e botão Comprar conectados à sessão segura no pacote entregue.
+- [x] Sessão de checkout com dados reais, HMAC, expiração e preços fora do navegador; fluxo do checkout verificado com sessão temporária.
+- [ ] Configurar STORE_CHECKOUT_SHARED_SECRET nos dois backends e STORE_PUBLIC_URL na loja (aguarda usuário; formulário de segredo foi recusado).
+- [ ] Publicar a loja modificada e testar o fluxo público completo loja → checkout (aguarda configuração e publicação).
+- [x] Campo administrável para salvar o domínio da loja existente.
