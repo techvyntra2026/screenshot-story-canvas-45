@@ -43,6 +43,13 @@
       "when": 1797196060214,
       "tag": "0005_modular_payment_gateways",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797196525662,
+      "tag": "0006_restrict_checkout_media_reads",
+      "breakpoints": true
     }
   ]
 }

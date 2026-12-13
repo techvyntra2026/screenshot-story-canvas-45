@@ -11,7 +11,11 @@ export const getCheckout = createServerFn({ method: 'GET' }).inputValidator((inp
   const [settings, shipping, products] = await Promise.all([client.from('checkout_settings').select('*').eq('id', true).single(), client.from('shipping_methods').select('*').eq('active', true).order('min_days'), client.from('products').select('*').eq('active', true).order('created_at', { ascending: false }).limit(100)]);
   if (settings.error || shipping.error || products.error) throw new Error('No pudimos cargar la tienda. Intentá nuevamente.');
   let bannerUrl: string | null = null;
-  if (settings.data.banner_active && settings.data.banner_url) { const result = await client.storage.from('checkout-media').createSignedUrl(settings.data.banner_url, 3600); bannerUrl = result.data?.signedUrl ?? null; }
+  if (settings.data.banner_active && settings.data.banner_url) {
+    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
+    const result = await supabaseAdmin.storage.from('checkout-media').createSignedUrl(settings.data.banner_url, 3600);
+    bannerUrl = result.data?.signedUrl ?? null;
+  }
   let session = null;
   let sessionError: string | null = null;
   if (input.sessionId) {
