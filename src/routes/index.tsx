@@ -9,31 +9,34 @@ import { checkoutOptions } from '@/lib/checkout.functions';
 import { contactSchema, emptyContact, money, parseCart, provinces, totalMinor, type Contact } from '@/lib/checkout';
 
 export const Route = createFileRoute('/')({
-  validateSearch: z.object({ carrito: z.string().max(3000).optional() }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(checkoutOptions),
+  validateSearch: z.object({ carrito: z.string().max(3000).optional(), sessao: z.uuid().optional() }),
+  loader: ({ context, location }) => context.queryClient.ensureQueryData(checkoutOptions(location.search.sessao)),
   head: () => ({ meta: [{ title: 'Finalizar compra | Frávega' }, { name: 'description', content: 'Completá tu compra de forma rápida y segura en pesos argentinos.' }, { property: 'og:title', content: 'Finalizar compra | Frávega' }, { property: 'og:description', content: 'Completá tu compra de forma rápida y segura en pesos argentinos.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }),
   component: Checkout,
 });
 
 type Errors = Partial<Record<keyof Contact, string>>;
 function Checkout() {
-  const { data } = useSuspenseQuery(checkoutOptions);
-  const { carrito = '' } = Route.useSearch();
+  const { carrito = '', sessao } = Route.useSearch();
+  const { data } = useSuspenseQuery(checkoutOptions(sessao));
   const [step, setStep] = useState(1);
   const [contact, setContact] = useState<Contact>(emptyContact);
   const [errors, setErrors] = useState<Errors>({});
   const [shippingId, setShippingId] = useState('');
   useEffect(() => { const saved = sessionStorage.getItem('checkout-contact'); if (saved) { const parsed = contactSchema.partial().safeParse(JSON.parse(saved)); if (parsed.success) setContact(c => { const next = { ...c }; for (const [k, v] of Object.entries(parsed.data)) if (typeof v === 'string') (next as Record<string, string>)[k] = v; return next; }); } }, []);
   useEffect(() => { sessionStorage.setItem('checkout-contact', JSON.stringify(contact)); }, [contact]);
-  const items = useMemo(() => parseCart(carrito).flatMap(i => { const product = data.products.find(p => p.id === i.id); return product ? [{ ...product, quantity: i.quantity }] : []; }), [carrito, data.products]);
+  const items = useMemo(() => {
+    if (data.session) return data.session.items.map(item => ({ key: item.id, name: item.name, description: item.description, image_url: item.image_url, variationName: item.variation_name, priceMinor: item.unit_price_minor, quantity: item.quantity }));
+    return parseCart(carrito).flatMap(i => { const product = data.products.find(p => p.id === i.id); return product ? [{ key: product.id, name: product.name, description: product.description, image_url: product.image_url, variationName: null, priceMinor: product.price_minor, quantity: i.quantity }] : []; });
+  }, [carrito, data.products, data.session]);
   const shipping = data.shipping.find(s => s.id === shippingId);
-  const subtotal = items.reduce((s, i) => s + i.price_minor * i.quantity, 0);
+  const subtotal = items.reduce((s, i) => s + i.priceMinor * i.quantity, 0);
   const shippingPrice = shipping?.price_minor ?? 0;
   const total = totalMinor(subtotal, shippingPrice);
   const set = (key: keyof Contact, value: string) => { setContact(c => ({ ...c, [key]: value })); if (errors[key]) setErrors(e => ({ ...e, [key]: undefined })); };
   function continueToShipping() { const result = contactSchema.safeParse(contact); if (!result.success) { const next: Errors = {}; for (const issue of result.error.issues) next[issue.path[0] as keyof Contact] ??= issue.message; setErrors(next); return; } setStep(2); scrollTo({ top: 0, behavior: 'smooth' }); }
   const field = (key: keyof Contact, label: string, props: { full?: boolean; optional?: boolean; type?: string; autoComplete?: string; mobileFull?: boolean } = {}) => <div className={`field ${props.full ? 'field-full' : ''} ${props.mobileFull ? 'mobile-full' : ''}`}><label htmlFor={key}>{label} {props.optional && <span>(opcional)</span>}</label><input id={key} type={props.type ?? 'text'} value={contact[key]} autoComplete={props.autoComplete} aria-invalid={!!errors[key]} onChange={e => set(key, e.target.value)} />{errors[key] && <p className="field-error">{errors[key]}</p>}</div>;
-  const back = data.settings.store_domain || undefined;
+  const back = data.session?.storeDomain || data.settings.store_domain || undefined;
   return <div className="min-h-screen">
     <header className="checkout-header"><BrandLogo /><div className="header-security"><Lock />Compra 100% segura</div></header>
     {data.bannerUrl && <div className={`banner-wrap banner-${data.settings.banner_size}`}><img src={data.bannerUrl} alt="Promoción" /></div>}
@@ -58,7 +61,7 @@ function Checkout() {
       </div><p className="privacy-note"><ShieldCheck />Tus datos están protegidos.</p>
     </section>
     <aside className="order-summary"><div className="summary-heading"><h2>Resumen del pedido</h2><span className="count-badge">{items.reduce((s, i) => s + i.quantity, 0)} productos</span></div>
-      {items.length === 0 ? <div className="summary-empty"><div className="bag-illustration"><ShoppingBag /><span className="bag-plus"><Plus /></span></div><h3>Tu carrito está vacío</h3><p>Agregá productos desde la tienda para continuar con tu compra.</p>{back && <a href={back}>Ir a la tienda <ArrowRight size={13} /></a>}</div> : items.map(i => <div className="order-product" key={i.id}><div className="product-thumb">{i.image_url ? <img src={i.image_url} alt="" /> : <ShoppingBag />}</div><div><h3>{i.name}</h3><small>Cantidad: {i.quantity}</small></div><strong>{money(i.price_minor * i.quantity)}</strong></div>)}
+      {items.length === 0 ? <div className="summary-empty"><div className="bag-illustration"><ShoppingBag /><span className="bag-plus"><Plus /></span></div><h3>{data.sessionError ? 'La sesión no está disponible' : 'Tu carrito está vacío'}</h3><p>{data.sessionError ?? 'Agregá productos desde la tienda para continuar con tu compra.'}</p>{back && <a href={back}>Ir a la tienda <ArrowRight size={13} /></a>}</div> : items.map(i => <div className="order-product" key={i.key}><div className="product-thumb">{i.image_url ? <img src={i.image_url} alt="" /> : <ShoppingBag />}</div><div><h3>{i.name}</h3>{i.description && <p className="product-description">{i.description}</p>}<small>{i.variationName ? `${i.variationName} · ` : ''}Cantidad: {i.quantity}</small></div><strong>{money(i.priceMinor * i.quantity)}</strong></div>)}
       <div className="summary-lines"><div className="summary-line">Subtotal<strong>{money(subtotal)}</strong></div><div className="summary-line">Envío<strong>{shipping ? (shippingPrice === 0 ? 'GRATIS' : money(shippingPrice)) : 'A calcular'}</strong></div></div>
       <div className="summary-total"><div>Total<small>Impuestos incluidos</small></div><div className="total-value"><span>ARS</span>{money(total)}</div></div>
       <div className="summary-safe"><ShieldCheck /><div><h3>Compra protegida</h3><p>Tus datos personales se usan solo para procesar este pedido.</p></div></div>

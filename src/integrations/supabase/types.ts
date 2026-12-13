@@ -69,6 +69,85 @@ export type Database = {
         }
         Relationships: []
       }
+      checkout_session_items: {
+        Row: {
+          description: string
+          external_product_id: string
+          external_variant_id: string | null
+          id: string
+          image_url: string | null
+          name: string
+          quantity: number
+          session_id: string
+          unit_price_minor: number
+          variation_name: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string
+          external_product_id: string
+          external_variant_id?: string | null
+          id?: string
+          image_url?: string | null
+          name: string
+          quantity: number
+          session_id: string
+          unit_price_minor: number
+          variation_name?: string | null
+        }
+        Update: {
+          description?: string
+          external_product_id?: string
+          external_variant_id?: string | null
+          id?: string
+          image_url?: string | null
+          name?: string
+          quantity?: number
+          session_id?: string
+          unit_price_minor?: number
+          variation_name?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "checkout_session_items_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "checkout_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      checkout_sessions: {
+        Row: {
+          created_at: string
+          currency: string
+          expires_at: string
+          id: string
+          request_id: string
+          status: string
+          store_domain: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          currency?: string
+          expires_at: string
+          id?: string
+          request_id: string
+          status?: string
+          store_domain: string
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          expires_at?: string
+          id?: string
+          request_id?: string
+          status?: string
+          store_domain?: string
+        }
+        Relationships: []
+      }
       checkout_settings: {
         Row: {
           banner_active: boolean
@@ -444,6 +523,15 @@ export type Database = {
     }
     Functions: {
       admin_statistics: { Args: Record<PropertyKey, never>; Returns: Json }
+      create_store_checkout_session: {
+        Args: {
+          _expires_at: string
+          _items: Json
+          _request_id: string
+          _store_domain: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

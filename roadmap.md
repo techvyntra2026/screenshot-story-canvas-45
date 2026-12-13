@@ -5,8 +5,12 @@
 - [ ] Verificar testes, permissões e experiência em celular/computador.
 - [ ] Marca e logo oficiais (aguarda usuário).
 - [ ] Primeiro administrador autorizado (aguarda e-mail do usuário).
-- [ ] Gateway e pagamentos reais (aguarda escolha, credenciais seguras e compatibilidade ARS); seção administrativa criada.
-- [ ] Importação de produtos/preços da loja (aguarda plataforma e autorização da API); cadastro manual criado.
+- [ ] Arquitetura modular de pagamentos: múltiplos gateways, credenciais criptografadas, gateway principal e adaptadores independentes.
+- [ ] Criação/consulta de pagamentos e webhooks autenticados por adaptador (aguarda primeiro gateway e documentação da API).
+- [ ] Área “Configurações de Pagamento” sem retornar segredos ao navegador e sem ativação antes da validação.
+- [ ] Integração direta com a loja própria: identificar catálogo e redirecionamento atual, receber produto/variação/quantidade e validar preço no backend da loja.
+- [ ] Criar sessão segura de checkout com dados reais, sem confiar em preços enviados pelo navegador.
+- [ ] Testar o fluxo completo loja → checkout (aguarda acesso ao código ou API da loja).
 - [x] Autenticação sem perfis adicionais, conforme resposta do usuário.
 - [ ] Aplicar LOGOO.png (aguarda arquivo disponível).
 - [ ] Conectar o carrinho da loja existente (aguarda endereço e plataforma da loja).

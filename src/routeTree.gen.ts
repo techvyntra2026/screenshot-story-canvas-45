@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as SeguimientoTokenRouteImport } from './routes/seguimiento.$token'
+import { Route as ApiPublicCheckoutSessionsRouteImport } from './routes/api/public/checkout-sessions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -45,6 +46,12 @@ const SeguimientoTokenRoute = SeguimientoTokenRouteImport.update({
   path: '/seguimiento/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCheckoutSessionsRoute =
+  ApiPublicCheckoutSessionsRouteImport.update({
+    id: '/api/public/checkout-sessions',
+    path: '/api/public/checkout-sessions',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -52,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
+  '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -59,6 +67,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
+  '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -68,13 +77,25 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
+  '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/reset-password' | '/admin' | '/seguimiento/$token'
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/admin'
+    | '/seguimiento/$token'
+    | '/api/public/checkout-sessions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password' | '/admin' | '/seguimiento/$token'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/admin'
+    | '/seguimiento/$token'
+    | '/api/public/checkout-sessions'
   id:
     | '__root__'
     | '/'
@@ -83,6 +104,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/admin'
     | '/seguimiento/$token'
+    | '/api/public/checkout-sessions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -91,6 +113,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SeguimientoTokenRoute: typeof SeguimientoTokenRoute
+  ApiPublicCheckoutSessionsRoute: typeof ApiPublicCheckoutSessionsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,6 +160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeguimientoTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/checkout-sessions': {
+      id: '/api/public/checkout-sessions'
+      path: '/api/public/checkout-sessions'
+      fullPath: '/api/public/checkout-sessions'
+      preLoaderRoute: typeof ApiPublicCheckoutSessionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -157,6 +187,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SeguimientoTokenRoute: SeguimientoTokenRoute,
+  ApiPublicCheckoutSessionsRoute: ApiPublicCheckoutSessionsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
