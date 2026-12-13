@@ -10,7 +10,7 @@ import { contactSchema, emptyContact, money, parseCart, provinces, totalMinor, t
 
 export const Route = createFileRoute('/')({
   validateSearch: z.object({ carrito: z.string().max(3000).optional(), sessao: z.uuid().optional() }),
-  loader: ({ context, location }) => context.queryClient.ensureQueryData(checkoutOptions(location.search.sessao)),
+  loader: ({ context, location }) => context.queryClient.ensureQueryData(checkoutOptions(new URLSearchParams(location.searchStr).get('sessao') ?? undefined)),
   head: () => ({ meta: [{ title: 'Finalizar compra | Frávega' }, { name: 'description', content: 'Completá tu compra de forma rápida y segura en pesos argentinos.' }, { property: 'og:title', content: 'Finalizar compra | Frávega' }, { property: 'og:description', content: 'Completá tu compra de forma rápida y segura en pesos argentinos.' }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary' }] }),
   component: Checkout,
 });

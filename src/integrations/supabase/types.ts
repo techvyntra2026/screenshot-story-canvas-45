@@ -366,6 +366,55 @@ export type Database = {
           },
         ]
       }
+      payment_gateway_configs: {
+        Row: {
+          adapter_key: string
+          configured_fields: string[]
+          created_at: string
+          credentials_ciphertext: string | null
+          credentials_iv: string | null
+          environment: string
+          id: string
+          is_active: boolean
+          is_primary: boolean
+          key_version: string | null
+          name: string
+          updated_at: string
+          webhook_verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          adapter_key: string
+          configured_fields?: string[]
+          created_at?: string
+          credentials_ciphertext?: string | null
+          credentials_iv?: string | null
+          environment?: string
+          id?: string
+          is_active?: boolean
+          is_primary?: boolean
+          key_version?: string | null
+          name: string
+          updated_at?: string
+          webhook_verified_at?: string | null
+        }
+        Update: {
+          adapter_key?: string
+          configured_fields?: string[]
+          created_at?: string
+          credentials_ciphertext?: string | null
+          credentials_iv?: string | null
+          environment?: string
+          id?: string
+          is_active?: boolean
+          is_primary?: boolean
+          key_version?: string | null
+          name?: string
+          updated_at?: string
+          webhook_verified_at?: string | null
+        }
+        Relationships: []
+      }
       payment_integrations: {
         Row: {
           active: boolean
@@ -396,6 +445,36 @@ export type Database = {
           updated_at?: string
         }
         Relationships: []
+      }
+      payment_webhook_events: {
+        Row: {
+          event_id: string
+          gateway_config_id: string
+          id: string
+          processed_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          gateway_config_id: string
+          id?: string
+          processed_at?: string
+        }
+        Update: {
+          event_id?: string
+          gateway_config_id?: string
+          id?: string
+          processed_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payment_webhook_events_gateway_config_id_fkey"
+            columns: ["gateway_config_id"]
+            isOneToOne: false
+            referencedRelation: "payment_gateway_configs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       payments: {
         Row: {

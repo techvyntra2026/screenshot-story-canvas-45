@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as SeguimientoTokenRouteImport } from './routes/seguimiento.$token'
 import { Route as ApiPublicCheckoutSessionsRouteImport } from './routes/api/public/checkout-sessions'
+import { Route as ApiPublicPaymentsWebhooksGatewayIdRouteImport } from './routes/api/public/payments/webhooks/$gatewayId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,12 @@ const ApiPublicCheckoutSessionsRoute =
     path: '/api/public/checkout-sessions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsWebhooksGatewayIdRoute =
+  ApiPublicPaymentsWebhooksGatewayIdRouteImport.update({
+    id: '/api/public/payments/webhooks/$gatewayId',
+    path: '/api/public/payments/webhooks/$gatewayId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
   '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
+  '/api/public/payments/webhooks/$gatewayId': typeof ApiPublicPaymentsWebhooksGatewayIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
   '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
+  '/api/public/payments/webhooks/$gatewayId': typeof ApiPublicPaymentsWebhooksGatewayIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/seguimiento/$token': typeof SeguimientoTokenRoute
   '/api/public/checkout-sessions': typeof ApiPublicCheckoutSessionsRoute
+  '/api/public/payments/webhooks/$gatewayId': typeof ApiPublicPaymentsWebhooksGatewayIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/seguimiento/$token'
     | '/api/public/checkout-sessions'
+    | '/api/public/payments/webhooks/$gatewayId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/seguimiento/$token'
     | '/api/public/checkout-sessions'
+    | '/api/public/payments/webhooks/$gatewayId'
   id:
     | '__root__'
     | '/'
@@ -105,6 +117,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin'
     | '/seguimiento/$token'
     | '/api/public/checkout-sessions'
+    | '/api/public/payments/webhooks/$gatewayId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -114,6 +127,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   SeguimientoTokenRoute: typeof SeguimientoTokenRoute
   ApiPublicCheckoutSessionsRoute: typeof ApiPublicCheckoutSessionsRoute
+  ApiPublicPaymentsWebhooksGatewayIdRoute: typeof ApiPublicPaymentsWebhooksGatewayIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -167,6 +181,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCheckoutSessionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/webhooks/$gatewayId': {
+      id: '/api/public/payments/webhooks/$gatewayId'
+      path: '/api/public/payments/webhooks/$gatewayId'
+      fullPath: '/api/public/payments/webhooks/$gatewayId'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhooksGatewayIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -188,6 +209,8 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   SeguimientoTokenRoute: SeguimientoTokenRoute,
   ApiPublicCheckoutSessionsRoute: ApiPublicCheckoutSessionsRoute,
+  ApiPublicPaymentsWebhooksGatewayIdRoute:
+    ApiPublicPaymentsWebhooksGatewayIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
