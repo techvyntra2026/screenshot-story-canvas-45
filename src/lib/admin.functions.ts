@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start';
 import { z } from 'zod';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { shippingSchema, normalizeStoreDomain } from './checkout';
+import { assertProviderActivation } from './payment-provider';
 
 export const getAdminData=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
   const {data:admin,error}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});
@@ -21,6 +22,14 @@ export const saveSettings=createServerFn({method:'POST'}).middleware([requireSup
 export const updateDelivery=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>z.object({id:z.uuid(),status:z.enum(['placed','preparing','shipped','in_transit','out_for_delivery','delivered'])}).parse(input)).handler(async({data,context})=>{const result=await context.supabase.rpc('update_delivery',{_order_id:data.id,_status:data.status});if(result.error) throw new Error('Não foi possível atualizar o pedido.');return {ok:true};});
 export const saveProduct=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>z.object({name:z.string().trim().min(1).max(150),description:z.string().max(1000),price_minor:z.number().int().nonnegative().safe(),active:z.boolean()}).parse(input)).handler(async({data,context})=>{
   const {data:admin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!admin) throw new Error('Acesso não autorizado.');const result=await context.supabase.from('products').insert(data);if(result.error) throw new Error('Não foi possível cadastrar o produto.');return {ok:true};
+});
+export const saveIntegration=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((input:unknown)=>z.object({provider:z.enum(['mercado_pago','stripe','payu','dlocal']),publicKey:z.string().trim().max(500).nullable(),environment:z.enum(['sandbox','production']),active:z.boolean()}).parse(input)).handler(async({data,context})=>{
+  const {data:admin}=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!admin) throw new Error('Acesso não autorizado.');
+  const current=await context.supabase.from('payment_integrations').select('secret_configured').eq('id',true).single();
+  if(current.error) throw new Error('Não foi possível verificar a integração.');
+  if(data.active) assertProviderActivation(data.provider,current.data.secret_configured);
+  const result=await context.supabase.from('payment_integrations').update({provider:data.provider,public_key:data.publicKey,environment:data.environment,active:data.active,updated_at:new Date().toISOString()}).eq('id',true);
+  if(result.error) throw new Error('Não foi possível salvar a integração.');return {ok:true};
 });
 export const adminOptions={queryKey:['admin'],queryFn:()=>getAdminData(),staleTime:10_000};
 export type AdminData=Extract<Awaited<ReturnType<typeof getAdminData>>,{authorized:true}>;

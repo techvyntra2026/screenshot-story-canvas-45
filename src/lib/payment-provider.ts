@@ -7,3 +7,13 @@ export interface PaymentProvider {
 }
 // Intentionally empty: no gateway has been selected or validated for the Argentina operation.
 export const paymentProviders: Readonly<Record<string,PaymentProvider>> = {};
+
+export function canActivateProvider(providerId: string, secretConfigured: boolean) {
+  return secretConfigured && Boolean(paymentProviders[providerId]);
+}
+
+export function assertProviderActivation(providerId: string, secretConfigured: boolean) {
+  if (!canActivateProvider(providerId, secretConfigured)) {
+    throw new Error('Configure a chave privada e conclua a integração do gateway antes de ativar os pagamentos.');
+  }
+}

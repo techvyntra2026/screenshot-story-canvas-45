@@ -5,8 +5,8 @@
 - [ ] Verificar testes, permissões e experiência em celular/computador.
 - [ ] Marca e logo oficiais (aguarda usuário).
 - [ ] Primeiro administrador autorizado (aguarda e-mail do usuário).
-- [ ] Gateway e pagamentos reais (aguarda escolha, credenciais e compatibilidade ARS).
-- [ ] Produtos reais/carrinho (aguarda origem/catálogo do usuário).
+- [ ] Gateway e pagamentos reais (aguarda escolha, credenciais seguras e compatibilidade ARS); seção administrativa criada.
+- [ ] Importação de produtos/preços da loja (aguarda plataforma e autorização da API); cadastro manual criado.
 - [x] Autenticação sem perfis adicionais, conforme resposta do usuário.
 - [ ] Aplicar LOGOO.png (aguarda arquivo disponível).
 - [ ] Conectar o carrinho da loja existente (aguarda endereço e plataforma da loja).
